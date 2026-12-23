@@ -1,0 +1,76 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+In /home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In /home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+
+========== LOADING POLICY ==========
+Loaded pretrained CGAN generator: saved_models/fake_birdview/generator_2.pth
+Policy parameter device: cuda:0
+Checkpoint: outputs/checkpoint_backups/hgail_16384_update8.pth
+Training timesteps: 16384
+Training updates: 8
+Policy device: cuda
+
+========== CREATING TOWN01 ENVIRONMENT ==========
+Reusing already loaded CARLA map: Town01
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/gym/spaces/box.py:84: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  logger.warn(f"Box bound precision lowered by casting to {self.dtype}")
+Map: Town01
+Route ID: 0
+Available tasks: 30
+
+========== RESETTING ROUTE ==========
+Initial observation keys: ['control', 'vel_xy', 'linear_speed', 'vec', 'traj', 'traj_plot', 'traj_plot_rgb', 'cmd', 'command', 'state', 'birdview', 'central_rgb', 'left_rgb', 'right_rgb']
+
+========== RUNNING DETERMINISTIC POLICY ==========
+Step   10 | Reward    0.456 | Speed   3.84 m/s | Throttle 1.000 | Steer -0.262
+  TERMINAL: ev: 1 blo:0 to:0
+  TERMINAL: c_px:0 col:0
+  TERMINAL: latd:0, 0.00/3.50, [0 ('', '')]
+Step   20 | Reward   -0.170 | Speed   9.68 m/s | Throttle 1.000 | Steer 0.143
+  TERMINAL: ev: 1 blo:0 to:0
+  TERMINAL: c_px:0 col:0
+  TERMINAL: latd:0, 0.65/3.50, [0 ('', '')]
+Step   30 | Reward   -0.631 | Speed  14.44 m/s | Throttle 0.971 | Steer -0.043
+  TERMINAL: ev: 1 blo:0 to:0
+  TERMINAL: c_px:0 col:0
+  TERMINAL: latd:0, 0.31/3.50, [0 ('', '')]
+Step   40 | Reward   -1.576 | Speed  18.24 m/s | Throttle 0.907 | Steer 0.026
+  TERMINAL: ev: 1 blo:0 to:0
+  TERMINAL: c_px:0 col:0
+  TERMINAL: latd:0, 0.85/3.50, [0 ('', '')]
+Step   50 | Reward   -2.648 | Speed  19.07 m/s | Throttle 0.828 | Steer 1.000
+  TERMINAL: ev: 1 blo:0 to:0
+  TERMINAL: c_px:0 col:0
+  TERMINAL: latd:0, 1.72/3.50, [0 ('', '')]
+/home/stgpu/hGAIL/repository/carla_gym/core/obs_manager/navigation/waypoint_plan.py:72: DeprecationWarning: NumPy will stop allowing conversion of out-of-bound Python integers to integer arrays.  The conversion of 257 to int8 will fail in the future.
+For the old behavior, usually:
+    np.array(value).astype(dtype)
+will give the desired result (the cast overflows).
+  'road_id': np.array(road_id, dtype=np.int8),
+Step   56 | Reward   -4.800 | Speed   5.84 m/s | Throttle 0.924 | Steer 1.000
+  TERMINAL: ev: 1 blo:0 to:0
+  TERMINAL: c_px:0 col:1
+  TERMINAL: latd:1, 6.39/6.29, [100 ('stop', '')]
+
+Environment closed.
+
+========== EVALUATION SUMMARY ==========
+Route: 0
+Steps: 56
+Completed: False
+Route distance: 63.00000762939453
+Termination: environment_done
+Terminal debug: {'exploration_suggest': {'n_steps': 100, 'suggest': ['stop', '']}, 'debug_texts': ['ev: 1 blo:0 to:0', 'c_px:0 col:1', "latd:1, 6.39/6.29, [100 ('stop', '')]"]}
+Total reward: -55.923
+Elapsed seconds: 9.62
+Report: outputs/evaluation/update8_town01_route0_20261222_131101/evaluation.json

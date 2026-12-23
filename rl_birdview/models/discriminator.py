@@ -228,21 +228,45 @@ class Discriminator(nn.Module):
         policy_reward = 0
         expert_reward = 0
 
+        # Diagnostics: count compatible batches and actual optimizer updates.
+        accepted_batches = 0
+        skipped_batches = 0
+        optimizer_steps = 0
+        first_policy_shape = None
+        first_expert_shape = None
+
+        # Snapshot one trainable discriminator parameter before this update.
+        first_parameter = next(self.parameters())
+        parameter_before = first_parameter.detach().clone()
+
+        # Preserve the original discriminator warm-up schedule.
         disc_epoch = self.epoch
         if self.i_update < self.thre:
             disc_epoch += (self.pre_epoch - self.epoch) * \
-                (self.thre - self.i_update) / self.thre  # Warm up
+                (self.thre - self.i_update) / self.thre
             disc_epoch = int(disc_epoch)
 
         for _ in range(disc_epoch):
-            for expert_batch, policy_batch in zip(self.expert_loader, rollout_buffer.get(self.batch_size)):
+            for expert_batch, policy_batch in zip(
+                self.expert_loader,
+                rollout_buffer.get(self.batch_size)
+            ):
                 policy_obs_dict = policy_batch.observations
                 policy_action = policy_batch.actions
-
                 expert_obs_dict, expert_action = expert_batch
 
-                if policy_obs_dict['birdview'].size() != expert_obs_dict['birdview'].size():
+                policy_shape = tuple(policy_obs_dict['birdview'].size())
+                expert_shape = tuple(expert_obs_dict['birdview'].size())
+
+                if first_policy_shape is None:
+                    first_policy_shape = policy_shape
+                    first_expert_shape = expert_shape
+
+                if policy_shape != expert_shape:
+                    skipped_batches += 1
                     continue
+
+                accepted_batches += 1
 
                 policy_d = self.forward(policy_obs_dict, policy_action)
                 policy_reward += policy_d.sum().item()
@@ -254,37 +278,74 @@ class Discriminator(nn.Module):
                 policy_loss = th.mean(th.tanh(policy_d))
 
                 n_samples = policy_obs_dict['state'].shape[0]
-                expert_ac_loss += (expert_loss).item() * n_samples
-                policy_ac_loss += (policy_loss).item() * n_samples
+                expert_ac_loss += expert_loss.item() * n_samples
+                policy_ac_loss += policy_loss.item() * n_samples
 
                 wd = expert_loss - policy_loss
-                grad_pen = self.compute_grad_pen(expert_obs_dict, expert_action, policy_obs_dict, policy_action)
+                grad_pen = self.compute_grad_pen(
+                    expert_obs_dict,
+                    expert_action,
+                    policy_obs_dict,
+                    policy_action
+                )
 
                 loss += (-wd + grad_pen).item() * n_samples
-                g_loss += (wd).item() * n_samples
-                gp += (grad_pen).item() * n_samples
+                g_loss += wd.item() * n_samples
+                gp += grad_pen.item() * n_samples
                 update_samples += n_samples
 
                 self.optimizer.zero_grad()
-
                 (-wd + grad_pen).backward()
                 nn.utils.clip_grad_norm_(
-                    self.parameters(), self.max_grad_norm)
+                    self.parameters(), self.max_grad_norm
+                )
                 self.optimizer.step()
+                optimizer_steps += 1
+
+        parameter_delta = (
+            first_parameter.detach() - parameter_before
+        ).abs().max().item()
+
+        denominator = update_samples if update_samples > 0 else None
 
         self.disc_debug = {
-            "disc/loss": loss/update_samples,
-            "disc/policy_reward": policy_reward/update_samples,
-            "disc/expert_reward": expert_reward/update_samples,
-            "disc/gail_loss": g_loss/update_samples,
-            "disc/gradient_penalty": gp/update_samples,
-            "disc/expert_loss": expert_ac_loss/update_samples,
-            "disc/policy_loss": policy_ac_loss/update_samples,
+            "disc/loss": loss / denominator if denominator else None,
+            "disc/policy_reward": policy_reward / denominator if denominator else None,
+            "disc/expert_reward": expert_reward / denominator if denominator else None,
+            "disc/gail_loss": g_loss / denominator if denominator else None,
+            "disc/gradient_penalty": gp / denominator if denominator else None,
+            "disc/expert_loss": expert_ac_loss / denominator if denominator else None,
+            "disc/policy_loss": policy_ac_loss / denominator if denominator else None,
             "disc/epochs": disc_epoch,
-            "disc/update_samples": update_samples
+            "disc/update_samples": update_samples,
+            "disc/accepted_batches": accepted_batches,
+            "disc/skipped_batches": skipped_batches,
+            "disc/optimizer_steps": optimizer_steps,
+            "disc/parameter_max_abs_change": parameter_delta,
+            "disc/first_policy_shape": first_policy_shape,
+            "disc/first_expert_shape": first_expert_shape,
         }
-        
+
         self.i_update += 1
+
+        print(
+            "[Discriminator] "
+            f"epochs={disc_epoch}, "
+            f"accepted={accepted_batches}, "
+            f"skipped={skipped_batches}, "
+            f"optimizer_steps={optimizer_steps}, "
+            f"samples={update_samples}, "
+            f"parameter_max_abs_change={parameter_delta:.8e}"
+        )
+
+        if optimizer_steps == 0:
+            raise RuntimeError(
+                "Discriminator performed zero optimizer steps. "
+                f"First policy shape={first_policy_shape}, "
+                f"first expert shape={first_expert_shape}, "
+                f"skipped batches={skipped_batches}."
+            )
+
         return
 
     def predict_reward(self, obs_dict, action, gamma, dones, update_rms=True):

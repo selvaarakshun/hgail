@@ -1,0 +1,135 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+In /home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In /home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+Creating training environment...
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+In /home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In /home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/gym/spaces/box.py:84: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  logger.warn(f"Box bound precision lowered by casting to {self.dtype}")
+Smoke test: evaluation environment disabled.
+
+SMOKE TEST CONFIGURATION
+------------------------
+Training environments : 1
+Training map           : Town01
+Rollout steps          : 2048
+PPO epochs             : 20
+GAIL                   : Enabled
+Pretrained CGAN        : Enabled
+GAN PPO updates        : Disabled
+W&B                    : Disabled
+Town02 evaluation      : Disabled
+------------------------
+
+Loaded pretrained CGAN generator: saved_models/fake_birdview/generator_2.pth
+trainable parameters: 4.97M
+[Checkpoint] Restored timestep=2048, update=1, lr=1.92e-05
+[Local Resume] Restored: outputs/local_checkpoints/hgail_smoke_latest.pth
+Training target timestep: 4096
+
+Starting hGAIL PPO training...
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/gym/core.py:172: DeprecationWarning: [33mWARN: Function `env.seed(seed)` is marked as deprecated and will be removed in the future. Please use `env.reset(seed=seed) instead.[0m
+  deprecation(
+/home/stgpu/hGAIL/repository/carla_gym/core/obs_manager/navigation/waypoint_plan.py:72: DeprecationWarning: NumPy will stop allowing conversion of out-of-bound Python integers to integer arrays.  The conversion of 313 to int8 will fail in the future.
+For the old behavior, usually:
+    np.array(value).astype(dtype)
+will give the desired result (the cast overflows).
+  'road_id': np.array(road_id, dtype=np.int8),
+/home/stgpu/hGAIL/repository/carla_gym/core/obs_manager/navigation/waypoint_plan.py:72: DeprecationWarning: NumPy will stop allowing conversion of out-of-bound Python integers to integer arrays.  The conversion of 331 to int8 will fail in the future.
+For the old behavior, usually:
+    np.array(value).astype(dtype)
+will give the desired result (the cast overflows).
+  'road_id': np.array(road_id, dtype=np.int8),
+/home/stgpu/hGAIL/repository/carla_gym/core/obs_manager/navigation/waypoint_plan.py:72: DeprecationWarning: NumPy will stop allowing conversion of out-of-bound Python integers to integer arrays.  The conversion of 229 to int8 will fail in the future.
+For the old behavior, usually:
+    np.array(value).astype(dtype)
+will give the desired result (the cast overflows).
+  'road_id': np.array(road_id, dtype=np.int8),
+/home/stgpu/hGAIL/repository/carla_gym/core/obs_manager/navigation/waypoint_plan.py:72: DeprecationWarning: NumPy will stop allowing conversion of out-of-bound Python integers to integer arrays.  The conversion of 247 to int8 will fail in the future.
+For the old behavior, usually:
+    np.array(value).astype(dtype)
+will give the desired result (the cast overflows).
+  'road_id': np.array(road_id, dtype=np.int8),
+/home/stgpu/hGAIL/repository/carla_gym/core/obs_manager/navigation/waypoint_plan.py:72: DeprecationWarning: NumPy will stop allowing conversion of out-of-bound Python integers to integer arrays.  The conversion of 184 to int8 will fail in the future.
+For the old behavior, usually:
+    np.array(value).astype(dtype)
+will give the desired result (the cast overflows).
+  'road_id': np.array(road_id, dtype=np.int8),
+/home/stgpu/hGAIL/repository/carla_gym/core/obs_manager/navigation/waypoint_plan.py:72: DeprecationWarning: NumPy will stop allowing conversion of out-of-bound Python integers to integer arrays.  The conversion of 193 to int8 will fail in the future.
+For the old behavior, usually:
+    np.array(value).astype(dtype)
+will give the desired result (the cast overflows).
+  'road_id': np.array(road_id, dtype=np.int8),
+/home/stgpu/hGAIL/repository/carla_gym/core/obs_manager/navigation/waypoint_plan.py:72: DeprecationWarning: NumPy will stop allowing conversion of out-of-bound Python integers to integer arrays.  The conversion of 128 to int8 will fail in the future.
+For the old behavior, usually:
+    np.array(value).astype(dtype)
+will give the desired result (the cast overflows).
+  'road_id': np.array(road_id, dtype=np.int8),
+/home/stgpu/hGAIL/repository/carla_gym/core/obs_manager/navigation/waypoint_plan.py:72: DeprecationWarning: NumPy will stop allowing conversion of out-of-bound Python integers to integer arrays.  The conversion of 131 to int8 will fail in the future.
+For the old behavior, usually:
+    np.array(value).astype(dtype)
+will give the desired result (the cast overflows).
+  'road_id': np.array(road_id, dtype=np.int8),
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/torch/autograd/graph.py:882: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:370.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[Discriminator] epochs=2, accepted=16, skipped=0, optimizer_steps=16, samples=4096, parameter_max_abs_change=3.72709334e-03
+[Rollout] collected_transitions=2048, total_timesteps=4096, rollout_buffer_steps=2048
+[GAIL] discriminator_metrics={'disc/loss': 8.814400315284729, 'disc/policy_reward': -4.399049770087004, 'disc/expert_reward': 0.5163553729653358, 'disc/gail_loss': 1.087425734847784, 'disc/gradient_penalty': 9.901826024055481, 'disc/expert_loss': 0.296411705436185, 'disc/policy_loss': -0.791014026850462, 'disc/epochs': 2, 'disc/update_samples': 4096, 'disc/accepted_batches': 16, 'disc/skipped_batches': 0, 'disc/optimizer_steps': 16, 'disc/parameter_max_abs_change': 0.0037270933389663696, 'disc/first_policy_shape': (256, 3, 192, 192), 'disc/first_expert_shape': (256, 3, 192, 192)}
+[Training] rollout_duration=226.10s, timesteps=4096/4096
+[PPO] Starting optimization: epochs=20, minibatches_per_epoch=8, expected_optimizer_steps=160
+[PPO] Epoch 1/20: optimizer_steps=8/8, mean_loss=0.515931
+[PPO] Epoch 2/20: optimizer_steps=8/8, mean_loss=0.660933
+[PPO] Epoch 3/20: optimizer_steps=8/8, mean_loss=0.658466
+[PPO] Epoch 4/20: optimizer_steps=8/8, mean_loss=0.658013
+[PPO] Epoch 5/20: optimizer_steps=8/8, mean_loss=0.654656
+[PPO] Epoch 6/20: optimizer_steps=8/8, mean_loss=0.652976
+[PPO] Epoch 7/20: optimizer_steps=8/8, mean_loss=0.652272
+[PPO] Epoch 8/20: optimizer_steps=8/8, mean_loss=0.650332
+[PPO] Epoch 9/20: optimizer_steps=8/8, mean_loss=0.648600
+[PPO] Epoch 10/20: optimizer_steps=8/8, mean_loss=0.646897
+[PPO] Epoch 11/20: optimizer_steps=8/8, mean_loss=0.645332
+[PPO] Epoch 12/20: optimizer_steps=8/8, mean_loss=0.643853
+[PPO] Epoch 13/20: optimizer_steps=8/8, mean_loss=0.642174
+[PPO] Epoch 14/20: optimizer_steps=8/8, mean_loss=0.640900
+[PPO] Epoch 15/20: optimizer_steps=8/8, mean_loss=0.639675
+[PPO] Epoch 16/20: optimizer_steps=8/8, mean_loss=0.638383
+[PPO] Epoch 17/20: optimizer_steps=8/8, mean_loss=0.637337
+[PPO] Epoch 18/20: optimizer_steps=8/8, mean_loss=0.636443
+[PPO] Epoch 19/20: optimizer_steps=8/8, mean_loss=0.636109
+[PPO] Epoch 20/20: optimizer_steps=8/8, mean_loss=0.635445
+[PPO] Training summary: optimizer_steps=160/160, policy_parameter_max_abs_change=4.24691103e-03, mean_loss=0.639736
+Closing CARLA vector environment...
+Reusing already loaded CARLA map: Town01
+Traceback (most recent call last):
+  File "/home/stgpu/hGAIL/repository/rl_train.py", line 665, in <module>
+    agent.learn(
+  File "/home/stgpu/hGAIL/repository/rl_birdview/models/ppo.py", line 470, in learn
+    self.save(checkpoint_path)
+  File "/home/stgpu/hGAIL/repository/rl_birdview/models/ppo.py", line 535, in save
+    th.save(checkpoint, temporary_path)
+  File "/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/torch/serialization.py", line 1004, in save
+    _save(
+  File "/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/torch/serialization.py", line 1254, in _save
+    pickler.dump(obj)
+AttributeError: Can't pickle local object 'load_local_checkpoint_compatible.<locals>.compatible_generator_ctor'

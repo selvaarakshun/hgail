@@ -150,7 +150,13 @@ class CarlaMultiAgentEnv(gym.Env):
                 client = None
 
         self._client = client
-        self._world = client.load_world(carla_map)
+        current_map = client.get_world().get_map().name.split('/')[-1]
+        if current_map == carla_map:
+            print(f"Reusing already loaded CARLA map: {current_map}")
+            self._world = client.get_world()
+        else:
+            print(f"Loading CARLA map: {carla_map}")
+            self._world = client.load_world(carla_map)
         self._tm = client.get_trafficmanager(port+6000)
 
         self.set_sync_mode(True)

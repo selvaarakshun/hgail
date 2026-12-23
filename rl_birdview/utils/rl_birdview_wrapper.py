@@ -93,6 +93,12 @@ class RlBirdviewWrapper(gym.Wrapper):
 
         self.eval_mode = False
         self.ep_info = []
+
+        # Monitoring state must exist even when W&B is disabled.
+        self.n_epoch = 0
+        self.last_epoch = 0
+        self.num_timesteps = 0
+
         if resume:
             ep_df = pd.read_csv(self.output_path / '{}.csv'.format(self._env_id), on_bad_lines='skip')
             self.ep_count = ep_df.iloc[-1]['ep_count']

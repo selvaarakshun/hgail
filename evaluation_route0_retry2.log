@@ -1,0 +1,51 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+In /home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+In /home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+
+========== LOADING POLICY ==========
+Loaded pretrained CGAN generator: saved_models/fake_birdview/generator_2.pth
+Policy parameter device: cuda:0
+Checkpoint: outputs/checkpoint_backups/hgail_16384_update8.pth
+Training timesteps: 16384
+Training updates: 8
+Policy device: cuda
+
+========== CREATING TOWN01 ENVIRONMENT ==========
+Reusing already loaded CARLA map: Town01
+/home/stgpu/hGAIL/hgail-venv/lib/python3.12/site-packages/gym/spaces/box.py:84: UserWarning: [33mWARN: Box bound precision lowered by casting to float32[0m
+  logger.warn(f"Box bound precision lowered by casting to {self.dtype}")
+Map: Town01
+Route ID: 0
+Available tasks: 30
+
+========== RESETTING ROUTE ==========
+Initial observation keys: ['control', 'vel_xy', 'linear_speed', 'vec', 'traj', 'traj_plot', 'traj_plot_rgb', 'cmd', 'command', 'state', 'birdview', 'central_rgb', 'left_rgb', 'right_rgb']
+
+========== RUNNING DETERMINISTIC POLICY ==========
+Step   50 | Reward   -3.423 | Throttle 0.831 | Steer 1.000 | Route completed: False
+/home/stgpu/hGAIL/repository/carla_gym/core/obs_manager/navigation/waypoint_plan.py:72: DeprecationWarning: NumPy will stop allowing conversion of out-of-bound Python integers to integer arrays.  The conversion of 257 to int8 will fail in the future.
+For the old behavior, usually:
+    np.array(value).astype(dtype)
+will give the desired result (the cast overflows).
+  'road_id': np.array(road_id, dtype=np.int8),
+
+Environment closed.
+
+========== EVALUATION SUMMARY ==========
+Route: 0
+Steps: 54
+Completed: False
+Termination: environment_done
+Total reward: -53.224
+Elapsed seconds: 8.45
+Report: outputs/evaluation/update8_town01_route0_20261222_130159/evaluation.json

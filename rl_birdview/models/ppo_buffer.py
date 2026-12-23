@@ -249,16 +249,17 @@ class PpoBuffer():
         return list_render
 
     def start_caching(self, batch_size):
-        thread1 = Thread(target=self.cache_to_cuda, args=(batch_size,))
-        thread1.start()
-
-    def cache_to_cuda(self, batch_size):
-        self.sample_queue.queue.clear()
+        # Synchronous minibatch preparation avoids background-thread races.
+        # The minibatch order is still randomized by PpoBuffer.get().
+        with self.sample_queue.mutex:
+            self.sample_queue.queue.clear()
 
         for rollout_data in self.get(batch_size):
-            while self.sample_queue.qsize() >= 2:
-                time.sleep(0.01)
             self.sample_queue.put(rollout_data)
+
+    def cache_to_cuda(self, batch_size):
+        # Retained for compatibility with any external callers.
+        self.start_caching(batch_size)
 
     def size(self) -> int:
         """

@@ -73,6 +73,22 @@ class PpoPolicy(nn.Module):
         self._build()
         if self.fake_birdview:
             self.gan_fake_birdview = GanFakeBirdview(gan_batches_done, traj_plot)
+
+            checkpoint_path = 'saved_models/fake_birdview/generator_2.pth'
+            generator_variables = th.load(
+                checkpoint_path,
+                map_location=self.device,
+                weights_only=True
+            )
+            self.gan_fake_birdview.generator.load_state_dict(
+                generator_variables,
+                strict=True
+            )
+            self.gan_fake_birdview.generator.eval()
+            for parameter in self.gan_fake_birdview.generator.parameters():
+                parameter.requires_grad_(False)
+
+            print(f"Loaded pretrained CGAN generator: {checkpoint_path}")
             
     def reset_noise(self, n_envs: int = 1) -> None:
         assert self.use_sde, 'reset_noise() is only available when using gSDE'
